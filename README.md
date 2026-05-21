@@ -120,9 +120,9 @@ Tamil Nadu Agricultural University (TNAU), Tamil Nadu
 
 ## Contact
 
-- **Email:** your.email@gmail.com
-- **LinkedIn:** [linkedin.com/in/yourprofile](https://linkedin.com/in/yourprofile)
-- **Portfolio:** [yourusername.github.io](https://yourusername.github.io)
+- **Email:** devadharshini049@gmail.com
+- **LinkedIn:** linkedin.com/in/deva-dharshini-b36209273
+
 
 ---
 
