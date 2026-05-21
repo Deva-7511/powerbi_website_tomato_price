@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sai Kumar — Data Analyst Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --ink: #0f0e0c; --paper: #f5f2eb; --cream: #ede9df;
+    --accent: #2d5a1b; --accent-light: #4a8a2c; --accent-pale: #e8f0e2;
+    --rust: #c0440f; --rust-pale: #faeee7; --muted: #6b6659;
+    --border: rgba(15,14,12,0.12);
+    --mono: 'JetBrains Mono', monospace;
+    --serif: 'DM Serif Display', serif;
+    --sans: 'DM Sans', sans-serif;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.6; font-size: 16px; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 3rem;
+    background: rgba(245,242,235,0.92); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); text-decoration: none; }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { font-size: 0.85rem; font-weight: 500; color: var(--muted); text-decoration: none; letter-spacing: 0.04em; text-transform: uppercase; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero { min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr; padding-top: 5rem; overflow: hidden; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; padding: 5rem 3rem 5rem 3.5rem; }
+  .hero-tag { display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 0.72rem; font-weight: 500; color: var(--accent); background: var(--accent-pale); padding: 5px 12px; border-radius: 2px; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 1.5rem; width: fit-content; }
+  .hero-tag::before { content: '●'; font-size: 0.5rem; }
+  .hero-name { font-family: var(--serif); font-size: clamp(3rem, 5vw, 4.5rem); line-height: 1.05; color: var(--ink); margin-bottom: 0.5rem; }
+  .hero-name em { color: var(--accent); font-style: italic; }
+  .hero-role { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem; }
+  .hero-bio { font-size: 1rem; color: var(--muted); max-width: 38ch; line-height: 1.75; margin-bottom: 2.5rem; }
+  .hero-bio strong { color: var(--ink); font-weight: 500; }
+  .hero-cta { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff; padding: 0.75rem 1.75rem; border-radius: 2px; font-size: 0.88rem; font-weight: 600; text-decoration: none; transition: background 0.2s, transform 0.15s; letter-spacing: 0.02em; width: fit-content; }
+  .hero-cta:hover { background: var(--accent-light); transform: translateY(-1px); }
+
+  .hero-right { background: var(--cream); border-left: 1px solid var(--border); display: flex; flex-direction: column; justify-content: center; padding: 4rem 3rem; gap: 1rem; position: relative; }
+  .hero-right::before { content: 'PORTFOLIO'; font-family: var(--serif); font-size: 5rem; color: rgba(15,14,12,0.04); position: absolute; top: 2rem; right: 2rem; writing-mode: vertical-rl; line-height: 1; }
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .stat-card { background: var(--paper); border: 1px solid var(--border); border-radius: 4px; padding: 1.25rem 1.5rem; }
+  .stat-card .num { font-family: var(--serif); font-size: 2rem; color: var(--accent); line-height: 1; }
+  .stat-card .label { font-size: 0.75rem; color: var(--muted); font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; margin-top: 4px; }
+
+  .skills-block { margin-top: 0.5rem; }
+  .skills-block .title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.75rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { font-family: var(--mono); font-size: 0.7rem; padding: 4px 10px; border-radius: 2px; border: 1px solid var(--border); color: var(--ink); background: var(--paper); }
+  .chip.green { background: var(--accent-pale); color: var(--accent); border-color: transparent; }
+  .chip.rust { background: var(--rust-pale); color: var(--rust); border-color: transparent; }
+
+  section { padding: 5rem 3.5rem; }
+  .section-label { font-family: var(--mono); font-size: 0.7rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.5rem; }
+  .section-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--ink); margin-bottom: 1rem; }
+  .section-desc { font-size: 0.95rem; color: var(--muted); max-width: 60ch; line-height: 1.75; }
+  .divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+
+  #projects { background: var(--paper); }
+  .project-grid { display: flex; flex-direction: column; gap: 4rem; margin-top: 3.5rem; }
+  .project-block { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; padding-bottom: 4rem; border-bottom: 1px solid var(--border); }
+  .project-block:last-child { border-bottom: none; }
+  .project-num { font-family: var(--serif); font-size: 4rem; color: rgba(15,14,12,0.07); line-height: 1; margin-bottom: 0.5rem; }
+  .project-title { font-family: var(--serif); font-size: 1.5rem; color: var(--ink); margin-bottom: 0.5rem; line-height: 1.2; }
+  .project-type { font-family: var(--mono); font-size: 0.68rem; color: var(--accent); letter-spacing: 0.07em; text-transform: uppercase; background: var(--accent-pale); padding: 3px 8px; border-radius: 2px; display: inline-block; margin-bottom: 1rem; }
+  .project-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.25rem; }
+  .insight-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .insight-list li { font-size: 0.82rem; color: var(--ink); display: flex; align-items: flex-start; gap: 8px; }
+  .insight-list li::before { content: '→'; color: var(--accent); font-size: 0.75rem; margin-top: 2px; flex-shrink: 0; }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 1.25rem; }
+
+  .embed-container { background: var(--cream); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .embed-container iframe { width: 100%; height: 480px; border: none; display: block; }
+  .embed-caption { padding: 0.75rem 1rem; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--paper); }
+  .embed-caption span { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); letter-spacing: 0.04em; }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+
+  #about { background: var(--cream); border-top: 1px solid var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 2.5rem; }
+  .about-left p { font-size: 0.95rem; color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+  .about-left p strong { color: var(--ink); font-weight: 500; }
+  .education-card { background: var(--paper); border: 1px solid var(--border); border-radius: 4px; padding: 1.25rem 1.5rem; margin-top: 1.5rem; }
+  .education-card .degree { font-family: var(--serif); font-size: 1.1rem; color: var(--ink); margin-bottom: 3px; }
+  .education-card .uni { font-size: 0.82rem; color: var(--muted); }
+  .education-card .field { font-size: 0.75rem; color: var(--accent); font-family: var(--mono); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.05em; }
+  .skill-section { margin-bottom: 1.75rem; }
+  .skill-section .sk-title { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 0.6rem; }
+
+  #contact { background: var(--ink); color: var(--paper); padding: 5rem 3.5rem; }
+  #contact .section-label { color: rgba(245,242,235,0.4); }
+  #contact .section-title { color: var(--paper); }
+  #contact .section-desc { color: rgba(245,242,235,0.6); }
+  .contact-links { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+  .contact-btn { display: inline-flex; align-items: center; gap: 8px; padding: 0.75rem 1.5rem; border: 1px solid rgba(245,242,235,0.2); border-radius: 2px; color: var(--paper); text-decoration: none; font-size: 0.85rem; font-weight: 500; transition: background 0.2s, border-color 0.2s; }
+  .contact-btn:hover { background: rgba(245,242,235,0.08); border-color: rgba(245,242,235,0.4); }
+  .contact-btn.primary { background: var(--accent); border-color: var(--accent); }
+  .contact-btn.primary:hover { background: var(--accent-light); }
+
+  footer { background: var(--ink); border-top: 1px solid rgba(245,242,235,0.08); padding: 1.5rem 3.5rem; display: flex; justify-content: space-between; align-items: center; }
+  footer p { font-size: 0.75rem; color: rgba(245,242,235,0.35); font-family: var(--mono); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left { padding: 6rem 1.5rem 3rem; }
+    section { padding: 4rem 1.5rem; }
+    .project-block { grid-template-columns: 1fr; gap: 1.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    footer { flex-direction: column; gap: 0.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Sai Kumar</a>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="home">
+  <div class="hero-left">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1 class="hero-name">Sai<br><em>Kumar</em></h1>
+    <p class="hero-role">Data Analyst · Agricultural Statistics · Power BI</p>
+    <p class="hero-bio">
+      MSc student in <strong>Agricultural Statistics</strong> who builds data dashboards that turn raw numbers into real decisions — from retail sales forecasting to crop price analytics across Tamil Nadu.
+    </p>
+    <a href="#projects" class="hero-cta">View my work <span>↓</span></a>
+  </div>
+  <div class="hero-right">
+    <div class="stat-row">
+      <div class="stat-card"><div class="num">2</div><div class="label">Live dashboards</div></div>
+      <div class="stat-card"><div class="num">15yr</div><div class="label">Agricultural data</div></div>
+      <div class="stat-card"><div class="num">AI</div><div class="label">LSTM + GRU model</div></div>
+      <div class="stat-card"><div class="num">SQL</div><div class="label">Driven insights</div></div>
+    </div>
+    <div class="skills-block">
+      <div class="title">Tech stack</div>
+      <div class="chips">
+        <span class="chip green">Power BI</span>
+        <span class="chip green">Python</span>
+        <span class="chip green">SQL</span>
+        <span class="chip">LSTM · GRU</span>
+        <span class="chip">Excel</span>
+        <span class="chip rust">Forecasting</span>
+        <span class="chip rust">Anomaly Detection</span>
+        <span class="chip">DAX</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="projects">
+  <div class="section-label">Work</div>
+  <h2 class="section-title">Projects</h2>
+  <p class="section-desc">Two end-to-end analytics projects — one in retail sales intelligence, one in agricultural price forecasting — built entirely with Power BI, Python, and SQL.</p>
+
+  <div class="project-grid">
+
+    <!-- PROJECT 1: TOMATO -->
+    <div class="project-block">
+      <div class="project-meta">
+        <div class="project-num">01</div>
+        <div class="project-type">Agriculture · Climate Analytics</div>
+        <h3 class="project-title">Tomato Price & Climate Analytics — Dharmapuri District</h3>
+        <p class="project-desc">
+          A 15-year (2010–2025) study of tomato market prices in Dharmapuri, Tamil Nadu, correlated with climate variables — rainfall, temperature, and humidity. Includes monsoon lag analysis and a 52-week 2026 price forecast.
+        </p>
+        <ul class="insight-list">
+          <li>Rainfall from the previous year has a stronger effect on tomato prices than current-year rainfall — discovered via monsoon lag analysis</li>
+          <li>Average price ₹3,094 per quintal over 15 years, with a max spike to ₹6,133 — high volatility detected in violin plots</li>
+          <li>Max temperature (Tmax) trend shows 2016 had the highest average at 34.06°C, correlating with price stress</li>
+          <li>52-week rolling forecast for 2026 built using trend decomposition in Power BI</li>
+        </ul>
+        <div class="project-tools">
+          <span class="chip green">Power BI</span>
+          <span class="chip green">Python</span>
+          <span class="chip">Forecasting</span>
+          <span class="chip">Climate data</span>
+          <span class="chip rust">Dharmapuri, TN</span>
+        </div>
+      </div>
+      <div class="project-content">
+        <div class="embed-container">
+          <iframe title="forecasting" src="https://app.powerbi.com/reportEmbed?reportId=8f2aa313-fb7d-453e-acaa-d5584cd5573f&autoAuth=true&ctid=988d7a82-af89-47f3-8c72-03022b8435c0" frameborder="0" allowfullscreen="true"></iframe>
+        </div>
+        <div class="embed-caption">
+          <span>Tomato Price & Climate Dashboard · 2010–2025</span>
+          <span><span class="live-dot"></span>&nbsp; Power BI Live</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: SALES -->
+    <div class="project-block">
+      <div class="project-meta">
+        <div class="project-num">02</div>
+        <div class="project-type">Retail · AI Forecasting</div>
+        <h3 class="project-title">Sales Intelligence Report with LSTM + GRU Forecasting</h3>
+        <p class="project-desc">
+          A full retail sales analytics dashboard covering $2.3M in sales across 4 US regions. Includes AI-powered 12-month forecasting using LSTM + GRU neural networks, anomaly detection, and SQL-driven business insights integrated with Power BI.
+        </p>
+        <ul class="insight-list">
+          <li>West region leads with $725K (31.6%) of total $2.3M sales — Consumer segment accounts for 50.5% of revenue</li>
+          <li>Phones ($207K) and Chairs ($189K) are the top-performing sub-categories by revenue</li>
+          <li>LSTM + GRU neural network forecasts 12 months ahead with anomaly detection flagging sales spikes</li>
+          <li>SQL-driven insights layer identifies monthly patterns — sales peak in months 9–11 (Sep–Nov)</li>
+        </ul>
+        <div class="project-tools">
+          <span class="chip green">Power BI</span>
+          <span class="chip green">Python</span>
+          <span class="chip green">SQL</span>
+          <span class="chip">LSTM · GRU</span>
+          <span class="chip rust">Anomaly Detection</span>
+          <span class="chip">DAX</span>
+        </div>
+      </div>
+      <div class="project-content">
+        <div class="embed-container">
+          <iframe title="Sai kumar sales report" src="https://app.powerbi.com/reportEmbed?reportId=b01ba22d-a81c-4294-81e3-9c80230849d2&autoAuth=true&ctid=988d7a82-af89-47f3-8c72-03022b8435c0" frameborder="0" allowfullscreen="true"></iframe>
+        </div>
+        <div class="embed-caption">
+          <span>Sales Intelligence Report · 2019–2022</span>
+          <span><span class="live-dot"></span>&nbsp; Power BI Live</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="about">
+  <div class="section-label">Background</div>
+  <h2 class="section-title">About me</h2>
+  <div class="about-grid">
+    <div class="about-left">
+      <p>I'm a <strong>postgraduate student in Agricultural Statistics</strong> with a strong focus on data analytics, forecasting, and business intelligence. My academic background gives me a unique edge — I understand both the statistical foundations of data and the real-world domain of agriculture.</p>
+      <p>I build end-to-end analytics solutions: from raw data cleaning and SQL queries to interactive Power BI dashboards and Python-based machine learning models. I'm passionate about turning complex datasets — whether retail transactions or 15 years of crop price records — into clear, actionable insights.</p>
+      <p>Currently looking for a <strong>Data Analyst role</strong> in a private company where I can apply these skills to real business problems.</p>
+      <div class="education-card">
+        <div class="degree">M.Sc. Agricultural Statistics</div>
+        <div class="uni">Tamil Nadu Agricultural University (TNAU), Tamil Nadu</div>
+        <div class="field">Statistics · Data Analysis · Forecasting</div>
+      </div>
+    </div>
+    <div class="about-right">
+      <div class="skill-section">
+        <div class="sk-title">Visualization & BI</div>
+        <div class="chips">
+          <span class="chip green">Power BI</span>
+          <span class="chip green">DAX</span>
+          <span class="chip green">Power Query</span>
+          <span class="chip">Excel</span>
+        </div>
+      </div>
+      <div class="skill-section">
+        <div class="sk-title">Programming</div>
+        <div class="chips">
+          <span class="chip green">Python</span>
+          <span class="chip green">SQL</span>
+          <span class="chip">Pandas</span>
+          <span class="chip">NumPy</span>
+          <span class="chip">Scikit-learn</span>
+          <span class="chip">TensorFlow / Keras</span>
+        </div>
+      </div>
+      <div class="skill-section">
+        <div class="sk-title">Machine Learning</div>
+        <div class="chips">
+          <span class="chip rust">LSTM</span>
+          <span class="chip rust">GRU</span>
+          <span class="chip">Time Series</span>
+          <span class="chip">Anomaly Detection</span>
+          <span class="chip">Regression</span>
+        </div>
+      </div>
+      <div class="skill-section">
+        <div class="sk-title">Domain knowledge</div>
+        <div class="chips">
+          <span class="chip green">Agricultural Markets</span>
+          <span class="chip green">Climate Data</span>
+          <span class="chip">Retail Analytics</span>
+          <span class="chip">Price Forecasting</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="section-label">Get in touch</div>
+  <h2 class="section-title">Let's work together</h2>
+  <p class="section-desc">I'm actively looking for data analyst positions. If you're hiring or want to collaborate, reach out — I'd love to connect.</p>
+  <div class="contact-links">
+    <a href="mailto:your.email@gmail.com" class="contact-btn primary">✉ Email me</a>
+    <a href="https://linkedin.com/in/yourprofile" class="contact-btn" target="_blank">in LinkedIn</a>
+    <a href="https://github.com/yourusername" class="contact-btn" target="_blank">⌥ GitHub</a>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Sai Kumar · Data Analyst Portfolio</p>
+  <p>Built with HTML · Hosted on GitHub Pages</p>
+</footer>
+
+</body>
+</html>
